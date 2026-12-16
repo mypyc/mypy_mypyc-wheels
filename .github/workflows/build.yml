@@ -1,6 +1,13 @@
 name: Build wheels
 
-on: [push, pull_request, workflow_dispatch]
+on:
+  # Only build pushes to master and tags (releases). Other branches get
+  # built via pull_request, so a push trigger would duplicate the build.
+  push:
+    branches: [master]
+    tags: ['**']
+  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}

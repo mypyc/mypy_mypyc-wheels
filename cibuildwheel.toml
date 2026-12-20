@@ -27,6 +27,7 @@ build-verbosity = 1
 linux.before-all = [
   "yum install -y llvm-toolset || yum -v install -y llvm-toolset",
 ]
+linux.before-build = ['command -v "$CC"', '"$CC" --version']
 
 before-test = [
   "pip install -r {project}/mypy/test-requirements.txt",
@@ -108,12 +109,9 @@ MYPYC_OPT_LEVEL = "2"
 MYPYC_DEBUG_LEVEL = "0"
 
 [tool.cibuildwheel.linux.environment]
-# Add llvm paths to environment to eliminate scl usage (like manylinux image does for gcc toolset).
 MYPYC_OPT_LEVEL = "3"
 MYPYC_DEBUG_LEVEL = "0"
-PATH="$PATH:/opt/rh/llvm-toolset-17.0/root/usr/bin"
-LD_LIBRARY_PATH="$LD_LIBRARY_PATH:/opt/rh/llvm-toolset-17.0/root/usr/lib64"
-CC="clang"
+CC = "clang"
 
 [[tool.cibuildwheel.overrides]]
 select = "*musllinux*"
